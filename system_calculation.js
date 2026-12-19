@@ -623,17 +623,16 @@ function output_method_heuristic(input, output_base, desired_types /* list of su
 }
 
 function normalize_scientific_notation(input, base) {
-	if (is_scientific_notation(input)) {
+	if (is_scientific_notation(input) && input.base === base) {
 		return [
 			input.significand.value.significand(base),
 			input.exponent.value.add(input.significand.value.exponent(base))
 		];
-	} else if (is_not_fraction_types(input)) {
-		return [
-			input.value.significand(base),
-			new Fraction(input.value.exponent(base))
-		];
-	} else throw new Error("Bad input to normalize_scientific_notation");
+	}
+	return [
+		input.value.significand(base),
+		new Fraction(input.value.exponent(base))
+	];
 }
 
 const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
