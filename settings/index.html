@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>lipu Nalipo settings</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+	<h1>Settings</h1>
+	<h2>Appearance</h2>
+	<label for="theme">Theme:</label>
+	<select name="theme" id="theme">
+		<option value="dark">Dark</option>
+		<option value="black">Black</option>
+		<option value="light">Light</option>
+	</select><br>
+	<label for="base_name_system">Base naming convention:</label>
+	<select name="base_name_system" id="base_name_system">
+		<option value="base_10">Base 10 (e.g "base 24")</option>
+		<option value="english">Common English (e.g "quadravigesimal")</option>
+		<option value="jan_misali">jan Misali's system (e.g "tetraseximal")</option>
+	</select>
+	<h2>Behaviour</h2>
+	<label for="conversion_mode">Conversion method:</label>
+	<select name="conversion_mode" id="conversion_mode">
+		<option value="best_fit">Best fit</option>
+		<option value="match_input">Match input</option>
+	</select><br>
+	<label for="number_format">Number format:</label>
+	<select name="number_format" id="number_format">
+		<option value="comma_dot">1,234,567.89</option>
+		<option value="dot_comma">1.234.567,89</option>
+		<option value="apostrophe_dot">1'234'567.89</option>
+		<option value="apostrophe_comma">1'234'567,89</option>
+		<option value="eastern_arabic">١٬٢٣٤٬٥٦٧٫٨٩</option>
+		<option value="persian_urdu">۱٬۲۳۴٬۵۶۷٫۸۹</option> <!-- persian and urdu use the same unicode characters -->
+	</select>
+	<script>
+	const options = document.querySelectorAll("select");
+
+	options.forEach((option) => {
+		const saved = localStorage.getItem("option:" + option.id);
+		if (saved !== null) option.value = saved;
+	});
+
+	options.forEach((option) => {
+		option.addEventListener("change", () => {
+			localStorage.setItem("option:" + option.id, option.value);
+		});
+	});
+	</script>
+</body>
+</html>

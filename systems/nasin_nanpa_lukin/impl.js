@@ -6,8 +6,7 @@ systems["nasin_nanpa_lukin"] = (function() {
 		"sike"
 	);
 
-	// "best fit", "match input".
-	const mode = "best fit";
+	const mode = localStorage.getItem("option:conversion_mode") ?? "best_fit";
 
 	function scientific_notation(significand, exponent) {
 		return rationals(significand) + " pi " + rationals(exponent);
@@ -15,7 +14,7 @@ systems["nasin_nanpa_lukin"] = (function() {
 
 	return {
 		"to": function(input) {
-			if (mode === "match input") {
+			if (mode === "match_input") {
 				if (is_scientific_notation(input) && input.input_base === 10n) {
 					return scientific_notation(input.value.significand, input.value.exponent);
 				}

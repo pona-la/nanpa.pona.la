@@ -695,7 +695,32 @@ function magnitude_bigint(n, base) {
 	return (n < 0n ? -n : n).toString(base).length
 }
 
+const base_name_system = localStorage.getItem("option:base_name_system") ?? "base_10";
 
+function base_name(base) {
+	if (base_name_system === "english") {
+		return [
+			// Source: https://en.wiktionary.org/wiki/Appendix:Number_bases
+			"binary", "ternary", "quaternary", "quinary", "senary", "septenary", "octal", "nonary", "decimal", "undecimal",
+			"duodecimal", "tridecimal", "tetradecimal", "pentadecimal", "hexadecimal", "heptadecimal", "octodecimal",
+			"nonadecimal", "vigesimal", "unvigesimal", "duovigesimal", "trivigesimal", "tetravigesimal", "pentavigesimal",
+			"hexavigesimal", "heptavigesimal", "octovigesimal", "nonavigesimal", "trigesimal", "untrigesimal",
+			"duotrigesimal", "tritrigesimal", "tetratrigesimal", "pentatrigesimal", "hexatrigesimal"
+		][Number(base)-2]
+	}
+	if (base_name_system === "jan_misali") {
+		return [
+			// Source: https://www.seximal.net/names-of-other-bases
+			"binary", "trinary", "quaternary", "quinary", "seximal", "septimal", "octal", "nonary", "decimal", "elevenary",
+			"dozenal", "baker's dozenal", "biseptimal", "triquinary", "hex", "suboptimal", "triseximal",
+			"untriseximal", "vigesimal", "triseptimal", "bielevenary", "unbielevenary", "tetraseximal", "pentaquinary",
+			"biker's dozenal", "trinonary", "tetraseptimal", "untetraseptimal", "pentaseximal", "unpentaseximal",
+			"tetroctal", "trielevenary", "bisuboptimal", "pentaseptimal", "niftimal"
+		][Number(base)-2]
+	}
+	// Source: It's a mystery oooooOOOOoooooOO
+	return "base " + base
+}
 
 addEventListener("DOMContentLoaded", (event) => {
 	let base = 10n;
@@ -729,8 +754,10 @@ addEventListener("DOMContentLoaded", (event) => {
 	let base_slider = document.querySelector("#base_slider")
 	let base_view = document.querySelector("#base_indicator")
 
+	base_view.innerHTML = base_name(base_slider.value);
+
 	base_slider.addEventListener("input", (_) => {
-		base_view.innerHTML = base_slider.value;
+		base_view.innerHTML = base_name(base_slider.value);
 		base = BigInt(base_slider.value);
 		to_system();
 		from_system();
